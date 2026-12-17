@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>מחיקת חשבון ונתונים — התקציב שלנו</title>
+  <title>Delete Account and Data — Our Budget</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -37,6 +37,23 @@
       padding: 28px 24px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
+    .language-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .language-row select {
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--card);
+      color: var(--ink);
+      font: inherit;
+    }
     h1 {
       margin: 0 0 8px;
       font-size: 1.5rem;
@@ -60,7 +77,7 @@
     }
     .info-box ul {
       margin: 0;
-      padding-right: 20px;
+      padding-inline-start: 20px;
     }
     .info-box li { margin-bottom: 6px; }
     .btn {
@@ -151,46 +168,54 @@
 </head>
 <body>
   <main class="container">
-    <h1>מחיקת חשבון ונתונים</h1>
-    <p class="subtitle">אפליקציית <strong>התקציב שלנו</strong> — בקשה למחיקה לצמיתות של חשבון המשתמש והמידע האישי.</p>
+    <label class="language-row" for="language-select">
+      <span data-i18n="language">Language</span>
+      <select id="language-select" aria-label="Language">
+        <option value="en">English</option>
+        <option value="he">עברית</option>
+      </select>
+    </label>
+
+    <h1 data-i18n="title">Delete Account and Data</h1>
+    <p class="subtitle">
+      <span data-i18n="appPrefix">The </span><strong data-i18n="appName">Our Budget</strong><span data-i18n="subtitleSuffix"> app — a request to permanently delete the user account and personal information.</span>
+    </p>
 
     <section class="info-box">
-      <h2>מה קורה בעת מחיקת החשבון?</h2>
+      <h2 data-i18n="whatHappens">What happens when the account is deleted?</h2>
       <ul>
-        <li><strong>פרטי זיהוי אישיים:</strong> כתובת האימייל, שם התצוגה והקישור לחשבון Google נמחקים לצמיתות משרתי המערכת.</li>
-        <li><strong>משק בית פרטי (משתמש יחיד):</strong> כל התנועות, ההוצאות וההכנסות הקבועות, היעדים והגדרות התקציב נמחקים לצמיתות.</li>
-        <li><strong>משק בית משותף:</strong> פרטיך האישיים נמחקים לצמיתות ומוסרים מכל הרשומות, בעוד שנתוני התקציב המשותפים נשארים זמינים לשותף ללא פרטים מזהים.</li>
-        <li><strong>Google Drive (אם חובר):</strong> קובץ הגיליון ב-Drive האישי שלך אינו נמחק אוטומטית; ניתן למחוק אותו ידנית מתוך Google Drive.</li>
+        <li><strong data-i18n="identityLabel">Personal identifying information:</strong> <span data-i18n="identityText">Your email address, display name, and link to your Google account are permanently deleted from the system's servers.</span></li>
+        <li><strong data-i18n="privateHouseholdLabel">Private household (one user):</strong> <span data-i18n="privateHouseholdText">All transactions, fixed expenses and income, goals, and budget settings are permanently deleted.</span></li>
+        <li><strong data-i18n="sharedHouseholdLabel">Shared household:</strong> <span data-i18n="sharedHouseholdText">Your personal details are permanently deleted and removed from all records. Shared budget data remains available to the other member without identifying details.</span></li>
+        <li><strong data-i18n="driveLabel">Google Drive (if connected):</strong> <span data-i18n="driveText">The spreadsheet in your personal Drive is not deleted automatically. You can delete it manually from Google Drive.</span></li>
       </ul>
     </section>
 
-    <!-- שלב התחברות -->
     <div id="signed-out-view">
       <p style="font-size: 0.94rem; margin-bottom: 12px;">
-        כדי לאמת את בעלותך על החשבון ולבצע מחיקה מיידית, התחבר/י באמצעות חשבון ה-Google שאיתו נרשמת לאפליקציה:
+        <span data-i18n="signedOutPrompt">To verify that you own the account and delete it now, sign in with the Google account you used to register for the app:</span>
       </p>
       <button id="login-btn" class="btn btn-google" type="button">
-        <span>התחבר עם Google לצורך מחיקת חשבון</span>
+        <span data-i18n="login">Sign in with Google to delete your account</span>
       </button>
     </div>
 
-    <!-- שלב אישור ומחיקה -->
     <div id="signed-in-view" class="hidden">
       <div class="user-card">
-        מחובר כעת בתור: <strong id="user-email"></strong>
+        <span data-i18n="signedInAs">Currently signed in as:</span> <strong id="user-email"></strong>
       </div>
 
       <label class="checkbox-row">
         <input type="checkbox" id="confirm-checkbox" />
-        <span>אני מבין/ה שמחיקת החשבון היא פעולה סופית ואינה ניתנת לביטול.</span>
+        <span data-i18n="confirm">I understand that deleting this account is permanent and cannot be undone.</span>
       </label>
 
       <button id="delete-btn" class="btn btn-danger" type="button" disabled>
-        מחק את החשבון והנתונים שלי לצמיתות
+        <span data-i18n="delete">Permanently delete my account and data</span>
       </button>
 
       <button id="logout-btn" class="btn btn-link" type="button">
-        התנתק / החלף חשבון Google
+        <span data-i18n="logout">Sign out / switch Google account</span>
       </button>
     </div>
 
@@ -198,6 +223,91 @@
   </main>
 
   <script>
+    const translations = {
+      en: {
+        language: "Language",
+        title: "Delete Account and Data",
+        appPrefix: "The ",
+        appName: "Our Budget",
+        subtitleSuffix: " app — a request to permanently delete the user account and personal information.",
+        whatHappens: "What happens when the account is deleted?",
+        identityLabel: "Personal identifying information:",
+        identityText: "Your email address, display name, and link to your Google account are permanently deleted from the system's servers.",
+        privateHouseholdLabel: "Private household (one user):",
+        privateHouseholdText: "All transactions, fixed expenses and income, goals, and budget settings are permanently deleted.",
+        sharedHouseholdLabel: "Shared household:",
+        sharedHouseholdText: "Your personal details are permanently deleted and removed from all records. Shared budget data remains available to the other member without identifying details.",
+        driveLabel: "Google Drive (if connected):",
+        driveText: "The spreadsheet in your personal Drive is not deleted automatically. You can delete it manually from Google Drive.",
+        signedOutPrompt: "To verify that you own the account and delete it now, sign in with the Google account you used to register for the app:",
+        login: "Sign in with Google to delete your account",
+        signedInAs: "Currently signed in as:",
+        confirm: "I understand that deleting this account is permanent and cannot be undone.",
+        delete: "Permanently delete my account and data",
+        logout: "Sign out / switch Google account",
+        deleting: "Deleting account and data...",
+        loginError: "Could not start Google sign-in:",
+        sessionExpired: "Your session has expired. Please sign in again and try again.",
+        serverError: "Server error ({status})",
+        success: "Your account and all personal data have been permanently deleted from the system.",
+        deleteError: "Unable to complete deletion:",
+        unknownError: "Unknown error",
+      },
+      he: {
+        language: "שפה",
+        title: "מחיקת חשבון ונתונים",
+        appPrefix: "אפליקציית ",
+        appName: "התקציב שלנו",
+        subtitleSuffix: " — בקשה למחיקה לצמיתות של חשבון המשתמש והמידע האישי.",
+        whatHappens: "מה קורה בעת מחיקת החשבון?",
+        identityLabel: "פרטי זיהוי אישיים:",
+        identityText: "כתובת האימייל, שם התצוגה והקישור לחשבון Google נמחקים לצמיתות משרתי המערכת.",
+        privateHouseholdLabel: "משק בית פרטי (משתמש יחיד):",
+        privateHouseholdText: "כל התנועות, ההוצאות וההכנסות הקבועות, היעדים והגדרות התקציב נמחקים לצמיתות.",
+        sharedHouseholdLabel: "משק בית משותף:",
+        sharedHouseholdText: "פרטיך האישיים נמחקים לצמיתות ומוסרים מכל הרשומות. נתוני התקציב המשותפים נשארים זמינים לשותף ללא פרטים מזהים.",
+        driveLabel: "Google Drive (אם חובר):",
+        driveText: "קובץ הגיליון ב-Drive האישי שלך אינו נמחק אוטומטית. ניתן למחוק אותו ידנית מתוך Google Drive.",
+        signedOutPrompt: "כדי לאמת את בעלותך על החשבון ולבצע מחיקה מיידית, התחבר/י באמצעות חשבון ה-Google שאיתו נרשמת לאפליקציה:",
+        login: "התחבר עם Google לצורך מחיקת חשבון",
+        signedInAs: "מחובר כעת בתור:",
+        confirm: "אני מבין/ה שמחיקת החשבון היא פעולה סופית ואינה ניתנת לביטול.",
+        delete: "מחק את החשבון והנתונים שלי לצמיתות",
+        logout: "התנתק / החלף חשבון Google",
+        deleting: "מוחק חשבון ונתונים...",
+        loginError: "שגיאה בפתיחת ההתחברות מול Google:",
+        sessionExpired: "פג תוקף ההתחברות. אנא התחבר/י מחדש ונסה/י שוב.",
+        serverError: "שגיאת שרת ({status})",
+        success: "החשבון וכל הנתונים האישיים שלך נמחקו לצמיתות מהמערכת.",
+        deleteError: "לא ניתן להשלים את המחיקה:",
+        unknownError: "שגיאה לא ידועה",
+      },
+    };
+    const languageSelect = document.getElementById("language-select");
+    let language = new URLSearchParams(window.location.search).get("lang");
+    if (!translations[language]) language = "en";
+
+    function text(key) {
+      return translations[language][key];
+    }
+
+    function setLanguage(nextLanguage) {
+      language = translations[nextLanguage] ? nextLanguage : "en";
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === "he" ? "rtl" : "ltr";
+      document.title = `${text("title")} — ${text("appName")}`;
+      languageSelect.value = language;
+      languageSelect.setAttribute("aria-label", text("language"));
+      for (const element of document.querySelectorAll("[data-i18n]")) {
+        element.textContent = text(element.dataset.i18n);
+      }
+    }
+
+    languageSelect.addEventListener("change", () => {
+      setLanguage(languageSelect.value);
+    });
+    setLanguage(language);
+
     const SUPABASE_URL = "https://lxjvgjyyzijphqtclldc.supabase.co";
     const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_8_I2u9gm04CIbRaUS81Ouw_FpMZ2PAC";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
@@ -245,14 +355,17 @@
     loginBtn.addEventListener("click", async () => {
       clearAlert();
       loginBtn.disabled = true;
-      const redirectUrl = window.location.origin + window.location.pathname;
+      const redirectUrl = new URL(
+        window.location.origin + window.location.pathname,
+      );
+      redirectUrl.searchParams.set("lang", language);
       const { error } = await sb.auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo: redirectUrl },
+        options: { redirectTo: redirectUrl.toString() },
       });
       if (error) {
         loginBtn.disabled = false;
-        showAlert("error", "שגיאה בפתיחת ההתחברות מול Google: " + error.message);
+        showAlert("error", `${text("loginError")} ${error.message}`);
       }
     });
 
@@ -267,12 +380,12 @@
       deleteBtn.disabled = true;
       logoutBtn.disabled = true;
       confirmCheckbox.disabled = true;
-      deleteBtn.textContent = "מוחק חשבון ונתונים...";
+      deleteBtn.querySelector("[data-i18n]").textContent = text("deleting");
 
       try {
         const { data: { session }, error: sessionError } = await sb.auth.getSession();
         if (sessionError || !session || !session.access_token) {
-          throw new Error("פג תוקף ההתחברות. אנא התחבר/י מחדש ונסה/י שוב.");
+          throw new Error(text("sessionExpired"));
         }
 
         const res = await fetch(`${SUPABASE_URL}/functions/v1/delete-account`, {
@@ -286,19 +399,24 @@
 
         const body = await res.json().catch(() => ({}));
         if (!res.ok || !body.success) {
-          throw new Error(body.error || `שגיאת שרת (${res.status})`);
+          throw new Error(
+            body.error || text("serverError").replace("{status}", res.status),
+          );
         }
 
         await sb.auth.signOut({ scope: "local" }).catch(() => {});
         signedInView.classList.add("hidden");
         signedOutView.classList.add("hidden");
-        showAlert("success", "החשבון וכל הנתונים האישיים שלך נמחקו לצמיתות מהמערכת.");
+        showAlert("success", text("success"));
       } catch (err) {
         deleteBtn.disabled = !confirmCheckbox.checked;
         logoutBtn.disabled = false;
         confirmCheckbox.disabled = false;
-        deleteBtn.textContent = "מחק את החשבון והנתונים שלי לצמיתות";
-        showAlert("error", "לא ניתן להשלים את המחיקה: " + (err.message || "שגיאה לא ידועה"));
+        deleteBtn.querySelector("[data-i18n]").textContent = text("delete");
+        showAlert(
+          "error",
+          `${text("deleteError")} ${err.message || text("unknownError")}`,
+        );
       }
     });
 
